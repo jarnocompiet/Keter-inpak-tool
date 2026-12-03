@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
+const scope={module:{exports:{}},Intl};scope.globalThis=scope;
+vm.runInNewContext(await readFile('src/photo-engine.js','utf8'),scope);scope.PhotoEngine=scope.module.exports;
+vm.runInNewContext(await readFile('src/annotations.js','utf8'),scope);const A=scope.module.exports;
+const slot={x:100,y:200,w:600,h:400},wide={id:'main',width:1200,height:400,fit:'contain'},portrait={id:'portrait',width:400,height:1200,fit:'contain'};
+let p=A.toImage(slot,wide,{x:400,y:400});assert.equal(p.x,.5);assert.equal(p.y,.5);assert.equal(A.toImage(slot,wide,{x:400,y:210}),null);
+for(const image of [wide,portrait,{...wide,fit:'cover'},{...portrait,fit:'cover'}])for(const point of [{x:.5,y:.5},{x:.4,y:.45}]){const display=A.toSlide(slot,image,point);if(display){const restored=A.toImage(slot,image,display);assert(Math.abs(restored.x-point.x)<1e-10);assert(Math.abs(restored.y-point.y)<1e-10);}}
+assert.equal(A.toSlide(slot,{...wide,fit:'cover'},{x:0,y:.5}),null);
+const photos=[wide,{id:'detail',width:600,height:400}],detail={id:'side',x:760,y:200,w:200,h:140,isPic:true};
+const deck={w:1000,h:700,slides:[{shapes:[{...slot,id:'main',isPic:true},detail,{id:'qty',x:720,y:240,w:72,h:36,isText:true}]}]};
+const job={key:'main',kind:'step',index:0,photos:['main','detail']};
+const notes=[{mainId:'main',detailId:'detail',quantity:null,points:[{x:.2,y:.5},{x:.8,y:.5}],source:'manual'}];
+let out=A.forJob(job,deck,photos,notes);assert.equal(out.length,1);assert.equal(out[0].quantity,2);assert.equal(out[0].arrows.length,2);assert.equal(out[0].arrows[0].x2,220);assert.equal(out[0].arrows[1].x2,580);assert.equal(out[0].label.x,720);
+notes[0].quantity=4;assert.equal(A.forJob(job,deck,photos,notes)[0].quantity,4);
+assert.equal(A.forJob({...job,photos:['portrait','detail']},deck,[portrait,...photos],notes).length,0);
+assert.equal(A.forJob({...job,kind:'materials'},deck,photos,notes).length,0);
+assert.doesNotThrow(()=>A.validate(notes,photos));assert.doesNotThrow(()=>A.validate(undefined,photos));
+for(const broken of [{...notes[0],points:[{x:NaN,y:.2}]},{...notes[0],points:[{x:1.1,y:.5}]},{...notes[0],quantity:1.5},{...notes[0],detailId:'missing'}])assert.throws(()=>A.validate([broken],photos));
+assert.throws(()=>A.validate([notes[0],notes[0]],photos));
+const input={photos:[{id:'main',role:'process',confidence:.9,reason:'test',relatedTo:null},{id:'detail',role:'detail',confidence:.9,reason:'test',relatedTo:'main',targets:[{x:.2,y:.4}],locationConfidence:.9,quantity:2}]};
+let validated=scope.PhotoEngine.validateAnalysis(input,photos);assert.equal(validated[1].targets[0].x,.2);assert.equal(validated[1].quantity,2);
+input.photos[1].targets[0].x=-1;assert.throws(()=>scope.PhotoEngine.validateAnalysis(input,photos));
+console.log('PASS: normalized targets, contain/cover coordinate conversion, letterbox rejection, clipped arrows, automatic and manual counts, correct template quantity box, per-main/detail isolation, legacy projects and invalid AI/project annotations.');

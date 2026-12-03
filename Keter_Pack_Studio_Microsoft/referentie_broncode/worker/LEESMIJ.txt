@@ -1,0 +1,1 @@
+De assembler schrijft de referentie-worker naar deze map. Dit is geen Microsoft-productieserver.

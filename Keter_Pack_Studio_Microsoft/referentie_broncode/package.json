@@ -1,0 +1,10 @@
+{
+  "name": "keter-pack-studio-microsoft-reference",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "assemble": "python scripts/assemble.py",
+    "test": "node scripts/test.mjs && node scripts/test-annotations.mjs && node scripts/test-dante.mjs",
+    "dev": "node scripts/dev-server.mjs"
+  }
+}

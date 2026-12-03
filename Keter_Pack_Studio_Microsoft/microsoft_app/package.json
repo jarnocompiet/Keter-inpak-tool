@@ -1,0 +1,16 @@
+{
+  "name": "keter-pack-studio-microsoft-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22 <23"},
+  "scripts": {
+    "start": "node server/server.mjs",
+    "dev": "NODE_ENV=development LOCAL_DEV=true node server/server.mjs",
+    "test": "node --test test/*.test.mjs && node ../referentie_broncode/scripts/test.mjs && node ../referentie_broncode/scripts/test-annotations.mjs && node ../referentie_broncode/scripts/test-dante.mjs"
+  },
+  "dependencies": {
+    "@azure/identity": "4.13.0",
+    "express": "5.1.0"
+  }
+}

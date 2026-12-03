@@ -1,0 +1,168 @@
+{
+  "product": "Dante lowback 24st chep pallet",
+  "slideCount": 11,
+  "photoCount": 43,
+  "connectorCount": 21,
+  "slides": [
+    {
+      "slide": 1,
+      "photoCount": 1,
+      "photoShapeIds": [
+        "5"
+      ],
+      "connectorCount": 0,
+      "counts": []
+    },
+    {
+      "slide": 2,
+      "photoCount": 8,
+      "photoShapeIds": [
+        "2",
+        "4",
+        "7",
+        "11",
+        "16",
+        "8",
+        "14",
+        "18"
+      ],
+      "connectorCount": 0,
+      "counts": [
+        "24x",
+        "1x",
+        "1x",
+        "1x",
+        "3x",
+        "3x",
+        "3x",
+        "1x"
+      ]
+    },
+    {
+      "slide": 3,
+      "photoCount": 5,
+      "photoShapeIds": [
+        "11",
+        "15",
+        "25",
+        "35",
+        "21"
+      ],
+      "connectorCount": 2,
+      "counts": [
+        "1x",
+        "1x"
+      ]
+    },
+    {
+      "slide": 4,
+      "photoCount": 3,
+      "photoShapeIds": [
+        "14",
+        "16",
+        "15"
+      ],
+      "connectorCount": 2,
+      "counts": [
+        "1x",
+        "1x"
+      ]
+    },
+    {
+      "slide": 5,
+      "photoCount": 3,
+      "photoShapeIds": [
+        "25",
+        "15",
+        "27"
+      ],
+      "connectorCount": 1,
+      "counts": [
+        "1x"
+      ]
+    },
+    {
+      "slide": 6,
+      "photoCount": 5,
+      "photoShapeIds": [
+        "28",
+        "37",
+        "50",
+        "55",
+        "45"
+      ],
+      "connectorCount": 4,
+      "counts": [
+        "1x",
+        "1x"
+      ]
+    },
+    {
+      "slide": 7,
+      "photoCount": 5,
+      "photoShapeIds": [
+        "46",
+        "37",
+        "14",
+        "24",
+        "19"
+      ],
+      "connectorCount": 6,
+      "counts": [
+        "1x",
+        "2x"
+      ]
+    },
+    {
+      "slide": 8,
+      "photoCount": 2,
+      "photoShapeIds": [
+        "14",
+        "15"
+      ],
+      "connectorCount": 1,
+      "counts": [
+        "24x"
+      ]
+    },
+    {
+      "slide": 9,
+      "photoCount": 6,
+      "photoShapeIds": [
+        "34",
+        "8",
+        "6",
+        "48",
+        "46",
+        "44"
+      ],
+      "connectorCount": 4,
+      "counts": [
+        "1x"
+      ]
+    },
+    {
+      "slide": 10,
+      "photoCount": 2,
+      "photoShapeIds": [
+        "30",
+        "33"
+      ],
+      "connectorCount": 1,
+      "counts": [
+        "1x"
+      ]
+    },
+    {
+      "slide": 11,
+      "photoCount": 3,
+      "photoShapeIds": [
+        "4",
+        "8",
+        "6"
+      ],
+      "connectorCount": 0,
+      "counts": []
+    }
+  ]
+}

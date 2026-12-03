@@ -1,0 +1,29 @@
+{
+  "app": "Keter Pack Studio",
+  "reference_version": 3,
+  "source_commit": "1da09d36ce36a022bced95cfdaf11d6585ec4c0a",
+  "exported_on": "2026-12-02",
+  "purpose": "Reference source for Microsoft migration; not yet migrated or deployed",
+  "copied_source_files": {
+    "core.cjs": "5eba0c8f0a2b53206f24dcdb3af035a89aa0659a77a4d4c5a6d57020aa4a2284",
+    "src/annotations.js": "21f2b9da5bc55b434ba433ecbdb64f2f058f076c4f08e1638baebb876afdf70b",
+    "src/style.css": "505ee7666da856282acaca85ed441461e812f9ad2e8944ca9fd2a11c96ed95a7",
+    "src/assets.json": "656a98fd364cb1f644b64432ac1a22912a8f33ab03aefab68e16734bbcf976ec",
+    "src/photo-engine.js": "ff730c19d33847fb4a2de399273b1dca055f97509b4c87bdd1685f14887c74c8",
+    "src/dante-manifest.json": "61e24e82bfc100908324ac5efcf621820d30fc59bd85af7d0ff426cc37170c5d",
+    "src/dante-example.json": "3042be7e069eef851e51f67a2aaae35fa62c6c08be64ae4f54804d7380707ff8",
+    "src/blanco.pptx": "1983984e2d698cfdc50a4b9af73790b6a7d93f1e889db91bf5ff3d7c178d60f4",
+    "src/photo-export.js": "42987c40710bc31e3358155632960c10ce4d01756c07aa763a479502febe91e2",
+    "src/index.html": "539a174255c24e33585d7003b86849d2ed31e7ad164cd05b1c68eac7868b992c",
+    "src/worker-api.js": "58f1eaa26a0b5bdfa04d3915be19bc2192241bf993d5a213bc33c00fbf00005e",
+    "src/app.js": "edcab626196bc00f153157f4cafc0b8fef01ed95af68aaa16fbe04921106f345",
+    "src/dante-example.pptx": "e45dc57ffc332eeb59d60564d9f293a7e905ef59c6c4ff47fefe9459d91d3b1e",
+    "scripts/assemble.py": "ea03b7d114d1c3c1b5332156ae809f344e5281da11e6496d18f61584ace3feb0",
+    "scripts/test.mjs": "f8e9bb292af5c6d330a38ffaab4df4b8bfb86932a19f974e9b371f1d7aa173e0",
+    "scripts/test-annotations.mjs": "fbaac937f66bace3cd3603d250605af1c3b7bc1a3e8bdf5ba7a863ab688d5071",
+    "scripts/test-dante.mjs": "4a1222a2b6c040a7a85a69c47f31912b666eecfea52c9daab2665d4501a18552",
+    "scripts/prepare-dante.py": "f516d631081e56aa25ba2e797d5777ba0d2488b72965af947498d189e8d4f76a",
+    "scripts/finalize-dante.py": "67cf616714c5f24cc64cf5ad0da6f063300c4598e8661401fec959f728cd75c7",
+    "scripts/dev-server.mjs": "80cd861dde5619ca7dc31576aefd6d6d62e2fe13f6a6c777995a19c49069669e"
+  }
+}
