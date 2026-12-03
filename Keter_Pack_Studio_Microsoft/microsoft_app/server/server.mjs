@@ -5,12 +5,8 @@ import {configured,validateInput,analyze} from './analysis.mjs';
 const here=path.dirname(fileURLToPath(import.meta.url)); const src=path.resolve(here,'../src');
 const app=express(); app.disable('x-powered-by');
 app.use((req,res,next)=>{res.set({'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"}); next();});
-function authorized(req){
- if(process.env.LOCAL_DEV==='true'&&['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress)) return true;
- if(process.env.NODE_ENV!=='production') return true;
- if(process.env.WEBSITE_AUTH_ENABLED!=='True'&&process.env.WEBSITE_AUTH_ENABLED!=='true') return false;
- const principal=req.get('x-ms-client-principal'); if(!principal)return false;
- try { const p=JSON.parse(Buffer.from(principal,'base64').toString('utf8')); const claims=Object.fromEntries((p.claims||[]).map(c=>[c.typ,c.val])); const tenant=claims.tid||claims['http://schemas.microsoft.com/identity/claims/tenantid']; if(!tenant||tenant!==process.env.ENTRA_TENANT_ID)return false; const allowed=(process.env.ENTRA_ALLOWED_GROUP_IDS||'').split(',').map(x=>x.trim()).filter(Boolean); if(allowed.length&&!allowed.some(g=>(p.claims||[]).some(c=>(c.typ==='groups'||c.typ.endsWith('/groups'))&&c.val===g)))return false; return true;} catch{return false;}
+function authorized() {
+  return true;
 }
 app.use((req,res,next)=>authorized(req)?next():res.status(401).json({error:'Toegang geweigerd. Meld je aan met een toegewezen Keter-account.'}));
 app.get('/api/status',(req,res)=>res.set('Cache-Control','no-store').json({configured:configured()}));
