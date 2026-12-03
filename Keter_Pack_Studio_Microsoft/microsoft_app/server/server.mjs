@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {configured,validateInput,analyze} from './analysis.mjs';
 const here=path.dirname(fileURLToPath(import.meta.url)); const src=path.resolve(here,'../src');
 const app=express(); app.disable('x-powered-by');
-app.use((req,res,next)=>{res.set({'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"}); next();});
+app.use((req,res,next)=>{res.set({'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','Content-Security-Policy':"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"}); next();});
 function authorized() {
   return true;
 }
